@@ -15,6 +15,10 @@ export function createOrderRoutes({ service, today }) {
     res.json(await service.list(parse(listOrdersSchema, req.query)));
   });
 
+  router.get('/summary', async (_req, res) => {
+    res.json({ data: await service.summary() });
+  });
+
   router.post('/', async (req, res) => {
     const order = await service.create(parse(createOrderSchema(today()), req.body ?? {}));
     res.status(201).json({ data: order });

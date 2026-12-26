@@ -3,6 +3,7 @@ import { api } from '../api/client.js';
 
 const PAGE_SIZE = 10;
 let latestRequest = 0;
+let latestSummaryRequest = 0;
 
 export const useOrdersStore = defineStore('orders', {
   state: () => ({
@@ -14,6 +15,7 @@ export const useOrdersStore = defineStore('orders', {
     loading: false,
     error: '',
     updatingIds: [],
+    summary: null,
   }),
 
   actions: {
@@ -45,9 +47,22 @@ export const useOrdersStore = defineStore('orders', {
       }
     },
 
+    /** The summary is an extra: if it fails, the last known figures stay and the list still works. */
+    async fetchSummary() {
+      latestSummaryRequest += 1;
+      const requestNumber = latestSummaryRequest;
+      try {
+        const { data } = await api.getSummary();
+        if (requestNumber === latestSummaryRequest) this.summary = data;
+      } catch (error) {
+        console.warn('Could not load the order summary.', error);
+      }
+    },
+
     /** Forgets everything, including any response still on its way. */
     clear() {
       latestRequest += 1;
+      latestSummaryRequest += 1;
       this.$reset();
     },
 
@@ -64,6 +79,7 @@ export const useOrdersStore = defineStore('orders', {
     /** Throws ApiError so the form can show messages beside its fields. */
     async createOrder(input) {
       const { data } = await api.createOrder(input);
+      this.fetchSummary();
       await this.fetchOrders(); // the server decides where the order sorts
       return data;
     },
@@ -74,6 +90,7 @@ export const useOrdersStore = defineStore('orders', {
       try {
         const { data } = await api.updateOrderStatus(id, status);
         this.orders = this.orders.map((order) => (order.id === id ? data : order));
+        this.fetchSummary();
         if (this.statusFilter) await this.fetchOrders(); // it may no longer match the filter
         return data;
       } finally {

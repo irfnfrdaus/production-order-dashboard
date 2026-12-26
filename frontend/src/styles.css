@@ -60,6 +60,7 @@ select {
 button {
   padding: 0 14px;
   font-weight: 600;
+  white-space: nowrap;
   cursor: pointer;
 }
 
@@ -111,6 +112,23 @@ select {
   color: #fff;
 }
 
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.brand p {
+  font-size: 0.9375rem;
+  opacity: 0.85;
+}
+
+.logo {
+  flex: none;
+  width: 44px;
+  height: 44px;
+}
+
 .topbar button {
   border-color: #a9c3da;
   background: transparent;
@@ -144,16 +162,91 @@ select {
 }
 
 .login {
+  position: relative;
   display: grid;
+  overflow: hidden;
   min-height: 100vh;
   place-items: center;
   padding: 16px;
   background: linear-gradient(150deg, var(--brand-dark), var(--brand));
 }
 
-.login form {
+.factory-scene {
+  position: absolute;
+  bottom: 0;
+  left: 0;
   width: 100%;
-  max-width: 380px;
+  height: min(38vh, 340px);
+}
+
+.login form {
+  position: relative;
+  width: 100%;
+  max-width: 400px;
+}
+
+/* Summary cards */
+.summary {
+  display: grid;
+  grid-column: 1 / -1;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 16px;
+  margin: 0;
+}
+
+.summary-card {
+  --accent: #b36b00;
+  --accent-tint: #fdf0d2;
+
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: center;
+  column-gap: 14px;
+  padding: 16px 20px;
+  border-radius: 14px;
+  background: var(--panel);
+  box-shadow: var(--shadow);
+}
+
+.summary-card[data-kind='inProgress'] {
+  --accent: #1763b8;
+  --accent-tint: #dceafb;
+}
+
+.summary-card[data-kind='completed'] {
+  --accent: #1a7a49;
+  --accent-tint: #daf2e4;
+}
+
+.summary-card[data-kind='overdue'] {
+  --accent: var(--alarm);
+  --accent-tint: #fde3e0;
+}
+
+.summary-card svg {
+  grid-row: span 2;
+  width: 48px;
+  height: 48px;
+  padding: 11px;
+  border-radius: 12px;
+  background: var(--accent-tint);
+  fill: none;
+  stroke: var(--accent);
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-width: 2;
+}
+
+.summary-card dt {
+  color: var(--muted);
+  font-size: 0.9375rem;
+}
+
+.summary-card dd {
+  margin: 0;
+  font-size: 1.75rem;
+  font-weight: 700;
+  line-height: 1.1;
 }
 
 form.panel {
@@ -340,7 +433,6 @@ tr:hover {
 
 .actions button {
   font-size: 0.875rem;
-  white-space: nowrap;
 }
 
 .pagination {
@@ -373,6 +465,22 @@ tr:hover {
 
 /* Each table row becomes a card. */
 @media (max-width: 860px) {
+  .summary {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+  }
+
+  .summary-card {
+    column-gap: 10px;
+    padding: 12px;
+  }
+
+  .summary-card svg {
+    width: 40px;
+    height: 40px;
+    padding: 9px;
+  }
+
   .order-form {
     grid-template-columns: minmax(0, 1fr);
   }

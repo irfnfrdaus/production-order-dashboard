@@ -1,5 +1,5 @@
 import { ConflictError, NotFoundError } from '../shared/errors.js';
-import { canTransition } from './orderStatus.js';
+import { canTransition, OrderStatus } from './orderStatus.js';
 import { priorityScore } from './priorityScore.js';
 
 /** Business rules for orders. Knows nothing about HTTP or SQL. */
@@ -20,6 +20,20 @@ export function createOrderService({ repository, today }) {
       return {
         data: orders.map((order) => withPriority(order, date)),
         pagination: { page, pageSize, total, totalPages: Math.max(1, Math.ceil(total / pageSize)) },
+      };
+    },
+
+    async summary() {
+      const rows = await repository.countByStatus();
+      const counts = Object.fromEntries(rows.map(({ status, count }) => [status, count]));
+      return {
+        pending: counts[OrderStatus.PENDING] ?? 0,
+        inProgress: counts[OrderStatus.IN_PROGRESS] ?? 0,
+        completed: counts[OrderStatus.COMPLETED] ?? 0,
+        overdue: await repository.countDueBefore(today(), [
+          OrderStatus.PENDING,
+          OrderStatus.IN_PROGRESS,
+        ]),
       };
     },
 

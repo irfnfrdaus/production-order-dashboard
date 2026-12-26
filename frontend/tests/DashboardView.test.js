@@ -4,7 +4,7 @@ import { expect, it, vi } from 'vitest';
 import { api } from '../src/api/client.js';
 import DashboardView from '../src/components/DashboardView.vue';
 
-it('announces a completed order and keeps keyboard focus on the page', async () => {
+it('announces a completed order, refreshes the summary and keeps keyboard focus on the page', async () => {
   const order = {
     id: 1,
     productName: 'Gear',
@@ -17,6 +17,9 @@ it('announces a completed order and keeps keyboard focus on the page', async () 
     data: [order],
     pagination: { total: 1, totalPages: 1 },
   });
+  vi.spyOn(api, 'getSummary')
+    .mockResolvedValueOnce({ data: { pending: 0, inProgress: 1, completed: 0, overdue: 0 } })
+    .mockResolvedValueOnce({ data: { pending: 0, inProgress: 0, completed: 1, overdue: 0 } });
   vi.spyOn(api, 'updateOrderStatus').mockResolvedValue({ data: { ...order, status: 'Completed' } });
 
   const wrapper = mount(DashboardView, {
@@ -32,5 +35,6 @@ it('announces a completed order and keeps keyboard focus on the page', async () 
 
   expect(wrapper.get('[role="status"]').text()).toBe('PO-00001 is now Completed.');
   expect(document.activeElement.id).toBe('orders-heading');
+  expect(wrapper.get('[data-kind="completed"] dd').text()).toBe('1');
   wrapper.unmount();
 });

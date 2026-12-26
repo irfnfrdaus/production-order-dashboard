@@ -120,6 +120,27 @@ describe('GET /api/orders', () => {
   });
 });
 
+describe('GET /api/orders/summary', () => {
+  it('counts orders by status, and late ones unless they are completed', async () => {
+    const insert = db.prepare(
+      "INSERT INTO orders (product_name, quantity, status, due_date) VALUES ('Gear', 1, ?, ?)",
+    );
+    insert.run('Pending', '2026-03-09');
+    insert.run('Pending', TODAY);
+    insert.run('In Progress', '2026-03-01');
+    insert.run('Completed', '2026-03-01');
+
+    const { body } = await api.get('/api/orders/summary');
+
+    expect(body.data).toEqual({ pending: 2, inProgress: 1, completed: 1, overdue: 2 });
+  });
+
+  it('returns zeros when there are no orders', async () => {
+    const { body } = await api.get('/api/orders/summary');
+    expect(body.data).toEqual({ pending: 0, inProgress: 0, completed: 0, overdue: 0 });
+  });
+});
+
 describe('PATCH /api/orders/:id', () => {
   const setStatus = (id, status) => api.patch(`/api/orders/${id}`).send({ status });
 

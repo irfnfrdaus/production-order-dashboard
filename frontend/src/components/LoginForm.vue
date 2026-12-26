@@ -1,6 +1,8 @@
 <script setup>
 import { reactive, ref } from 'vue';
 import { useAuthStore } from '../stores/auth.js';
+import BrandLogo from './BrandLogo.vue';
+import FactoryScene from './FactoryScene.vue';
 import FormField from './FormField.vue';
 
 const auth = useAuthStore();
@@ -24,8 +26,15 @@ async function submit() {
 
 <template>
   <main class="login">
+    <FactoryScene />
     <form class="panel" @submit.prevent="submit">
-      <h1>Production orders</h1>
+      <div class="brand">
+        <BrandLogo />
+        <div>
+          <h1>Production orders</h1>
+          <p>Sign in to plan and track factory work.</p>
+        </div>
+      </div>
       <p v-if="error || auth.notice" class="alert" role="alert">{{ error || auth.notice }}</p>
       <FormField
         id="username"

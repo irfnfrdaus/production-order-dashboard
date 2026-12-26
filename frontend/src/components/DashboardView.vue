@@ -3,7 +3,9 @@ import { nextTick, onMounted, onUnmounted, ref, useTemplateRef } from 'vue';
 import { useAuthStore } from '../stores/auth.js';
 import { useOrdersStore } from '../stores/orders.js';
 import { formatOrderId, STATUSES } from '../utils/orders.js';
+import BrandLogo from './BrandLogo.vue';
 import OrderForm from './OrderForm.vue';
+import OrderSummary from './OrderSummary.vue';
 import OrderTable from './OrderTable.vue';
 import PaginationControls from './PaginationControls.vue';
 
@@ -13,7 +15,10 @@ const heading = useTemplateRef('orders-heading');
 const message = ref('');
 const actionError = ref('');
 
-onMounted(() => store.fetchOrders());
+onMounted(() => {
+  store.fetchOrders();
+  store.fetchSummary();
+});
 onUnmounted(() => store.clear()); // do not keep data after signing out
 
 /** An update can remove the button that was just used, which would lose the keyboard user's place. */
@@ -42,11 +47,18 @@ async function changeStatus(order, status) {
 
 <template>
   <header class="topbar">
-    <h1>Production orders</h1>
+    <div class="brand">
+      <BrandLogo />
+      <div>
+        <h1>Production orders</h1>
+        <p>Manufacturing dashboard</p>
+      </div>
+    </div>
     <button type="button" @click="auth.signOut()">Sign out</button>
   </header>
 
   <main class="layout">
+    <OrderSummary v-if="store.summary" :summary="store.summary" />
     <OrderForm @created="onCreated" />
 
     <section class="panel orders" aria-labelledby="orders-heading">

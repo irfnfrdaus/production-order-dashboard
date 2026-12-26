@@ -6,10 +6,10 @@ A dashboard for manufacturing managers to view, create and update production ord
 
 | Requirement | Status |
 | --- | --- |
-| List, create and update orders | Done, with status filter and pagination |
+| List, create and update orders | Done, with summary cards, status filter and pagination |
 | Validation and error handling | Done, on the client and the server |
 | Responsive and accessible UI | Done |
-| Backend and frontend tests | Done, 34 backend and 12 frontend |
+| Backend and frontend tests | Done, 36 backend and 12 frontend |
 | Optional: JWT authentication | Done |
 | Optional: priority score | Done, rule-based mock |
 | Optional: live deployment | Not deployed. [Deployment steps](#deployment) are included |
@@ -75,6 +75,7 @@ All `/api/orders` endpoints need an `Authorization: Bearer <token>` header.
 | --- | --- | --- | --- |
 | `POST /api/auth/login` | Exchange a username and password for a token | 200 | 400, 401, 429 |
 | `GET /api/orders` | List orders. Optional query: `status`, `page`, `pageSize` (default 10, at most 100) | 200 | 400, 401 |
+| `GET /api/orders/summary` | Count orders by status, plus how many are overdue | 200 | 401 |
 | `POST /api/orders` | Create an order from `productName`, `quantity`, `dueDate` | 201 | 400, 401 |
 | `PATCH /api/orders/:id` | Change `status` | 200 | 400, 401, 404, 409 |
 | `GET /api/health` | Health check for hosting platforms | 200 | |
@@ -150,7 +151,7 @@ Effort goes where a mistake would cost the most: business rules and the API cont
 1. **PostgreSQL** with connection pooling and versioned migrations, once more than one API instance is needed.
 2. **Load balancing** across API instances, with Redis holding the login limits.
 3. **Cursor pagination**, because `OFFSET` slows down on very deep pages. The total count would become an estimate or be cached.
-4. **Caching** in Redis for summary figures and other data read far more than it changes. The order list changes often and is already fast, so it is a poor first candidate.
+4. **Caching** in Redis for the summary figures, which are recounted on every request, and other data read far more than it changes. The order list changes often and is already fast, so it is a poor first candidate.
 5. **Read replicas and archiving** of old completed orders.
 
 ### Moving to microservices
@@ -238,6 +239,9 @@ The last one quoted Claude Code's own instructions for completing this log. Clau
 
 Claude Code replaced the black and white styling with a blue palette, a colour for each status, and priority bars coloured by level.
 
+> maybe you can make it more interesting and add some logo or what? because it looks basic
+ Code added a logo, a factory illustration on the sign-in page, and summary cards backed by a new `GET /api/orders/summary` endpoint.
+
 ### Response
 
 The output was the contents of this repository, not a single text reply, so it is summarised here. Design decisions Claude Code made that the brief did not specify:
@@ -263,5 +267,5 @@ Problems it found by testing its own work, then fixed:
 - **Direction:** the author supplied the brief, chose where the project lives, and handled the GitHub repository.
 - **Review:** before the first commit, the author asked whether the code was readable, manageable and scalable (prompt 3). That review led to the last three fixes above, two new tests, and the linting setup.
 - **Running it:** the author ran the app locally with `npm run dev` and opened the dashboard.
-- **Design:** the author rejected the original black and white look as too dull and asked for a more professional one.
+- **Design:** the author rejected the original black and white look as too dull and asked for a more professional one, then for a logo and more visual interest.
 - **Changes:** the code is as Claude Code wrote it, including its own fixes. The author has not edited it by hand.

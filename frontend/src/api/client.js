@@ -49,6 +49,8 @@ export const api = {
     return request(`/orders?${query}`);
   },
 
+  getSummary: () => request('/orders/summary'),
+
   createOrder: (order) => request('/orders', { method: 'POST', body: order }),
 
   updateOrderStatus: (id, status) =>

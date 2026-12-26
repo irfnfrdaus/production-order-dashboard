@@ -29,6 +29,20 @@ export function createOrderRepository(db) {
       return { orders: rows.map(toOrder), total };
     },
 
+    async countByStatus() {
+      return db.prepare('SELECT status, COUNT(*) AS count FROM orders GROUP BY status').all();
+    },
+
+    /** Counts orders due before `date` that have one of the given statuses. */
+    async countDueBefore(date, statuses) {
+      const placeholders = statuses.map(() => '?').join(', ');
+      return db
+        .prepare(
+          `SELECT COUNT(*) AS count FROM orders WHERE status IN (${placeholders}) AND due_date < ?`,
+        )
+        .get(...statuses, date).count;
+    },
+
     async findById(id) {
       return toOrder(db.prepare('SELECT * FROM orders WHERE id = ?').get(id));
     },

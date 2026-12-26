@@ -12,6 +12,7 @@ beforeEach(() => {
     data: [],
     pagination: { total: 0, totalPages: 1 },
   });
+  vi.spyOn(api, 'getSummary').mockResolvedValue({ data: null });
   wrapper = mount(OrderForm, { global: { plugins: [createPinia()] } });
 });
 
