@@ -216,9 +216,23 @@ followed by the full text of the assessment brief, pasted unchanged.
 
 Claude Code reviewed its own code, fixed the last three problems listed below, added ESLint and Prettier, and made the first commit.
 
+### Later prompts
+
+These covered GitHub setup and this log, and did not change the code. A friend's name is removed from the first.
+
+> the git setup should be in my profile instead? irfnfrdaus because i'm [name]'s friends maybe i'll setup the github later at the end of the process
+
+> https://github.com/irfnfrdaus?tab=repositories this is my link for repos
+
+> done creating the repo
+
+> i don't understand this part can you just do it by yourself
+
+The last one quoted Claude Code's own instructions for completing this log. Claude Code then wrote the section "How the output was reviewed and changed" from the session's history.
+
 ### Response
 
-The output was the contents of this repository, not a single text reply. Design decisions Claude Code made that the brief did not specify:
+The output was the contents of this repository, not a single text reply, so it is summarised here. Design decisions Claude Code made that the brief did not specify:
 
 - the layered backend, and the Pending → In Progress → Completed workflow with 409 responses
 - Zod, Vitest and Node's built-in SQLite
@@ -238,6 +252,7 @@ Problems it found by testing its own work, then fixed:
 
 ### How the output was reviewed and changed
 
-<!-- TODO before submitting: replace this with your own account of what you reviewed, tested, changed or rejected, and why. Add any later prompts above. -->
-
-_To be completed by the author._
+- **Direction:** the author supplied the brief, chose where the project lives, and handled the GitHub repository.
+- **Review:** before the first commit, the author asked whether the code was readable, manageable and scalable (prompt 3). That review led to the last three fixes above, two new tests, and the linting setup.
+- **Running it:** the author ran the app locally with `npm run dev` and opened the dashboard.
+- **Changes:** the code is as Claude Code wrote it, including its own fixes. The author has not edited it by hand.
