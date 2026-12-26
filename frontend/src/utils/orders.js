@@ -16,6 +16,12 @@ export const formatDate = (date) => dateFormat.format(new Date(date));
 
 export const isOverdue = (order) => order.status !== 'Completed' && order.dueDate < today();
 
+/** Chooses the bar colour. The score itself is always shown as a number too. */
+export const priorityLevel = (score) => {
+  if (score >= 65) return 'high';
+  return score >= 40 ? 'medium' : 'low';
+};
+
 /** Mirrors the server's rules for instant feedback. The server still has the final say. */
 export function validateOrder({ productName, quantity, dueDate }) {
   const errors = {};

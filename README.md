@@ -230,6 +230,14 @@ These covered GitHub setup and this log, and did not change the code. A friend's
 
 The last one quoted Claude Code's own instructions for completing this log. Claude Code then wrote the section "How the output was reviewed and changed" from the session's history.
 
+> Commit the working tree changes with a sensible message.
+
+### Design prompt
+
+> or maybe we can change a bit with the css of the dashboard, because it seems to dull with only black and white, why don't make it more professional looks and prettier
+
+Claude Code replaced the black and white styling with a blue palette, a colour for each status, and priority bars coloured by level.
+
 ### Response
 
 The output was the contents of this repository, not a single text reply, so it is summarised here. Design decisions Claude Code made that the brief did not specify:
@@ -255,4 +263,5 @@ Problems it found by testing its own work, then fixed:
 - **Direction:** the author supplied the brief, chose where the project lives, and handled the GitHub repository.
 - **Review:** before the first commit, the author asked whether the code was readable, manageable and scalable (prompt 3). That review led to the last three fixes above, two new tests, and the linting setup.
 - **Running it:** the author ran the app locally with `npm run dev` and opened the dashboard.
+- **Design:** the author rejected the original black and white look as too dull and asked for a more professional one.
 - **Changes:** the code is as Claude Code wrote it, including its own fixes. The author has not edited it by hand.

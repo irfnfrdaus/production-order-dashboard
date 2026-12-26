@@ -1,5 +1,5 @@
 <script setup>
-import { formatDate, formatOrderId, isOverdue } from '../utils/orders.js';
+import { formatDate, formatOrderId, isOverdue, priorityLevel } from '../utils/orders.js';
 
 const props = defineProps({
   orders: { type: Array, required: true },
@@ -49,7 +49,7 @@ const toggleLabel = (order) => (order.status === 'Pending' ? 'Start' : 'Move to 
           <strong v-if="isOverdue(order)" class="overdue">Overdue</strong>
         </td>
         <td role="cell" data-label="Priority">
-          <span class="priority">
+          <span class="priority" :data-level="priorityLevel(order.priorityScore)">
             {{ order.priorityScore }}
             <span class="priority-track" aria-hidden="true">
               <span :style="{ width: `${order.priorityScore}%` }"></span>
