@@ -1,8 +1,9 @@
 import { daysBetween } from '../shared/dates.js';
 import { OrderStatus } from './orderStatus.js';
 
-const URGENCY_WEIGHT = 0.6;
-const QUANTITY_WEIGHT = 0.4;
+// Late orders hurt a factory more, so the due date outweighs quantity.
+const URGENCY_WEIGHT = 0.7;
+const QUANTITY_WEIGHT = 0.3;
 const URGENCY_WINDOW_DAYS = 30; // orders due later than this add no urgency
 const LARGE_ORDER_QUANTITY = 5000; // orders this size or larger get the full quantity share
 

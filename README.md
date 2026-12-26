@@ -109,7 +109,7 @@ The API rejects any other change with a 409. An update succeeds only if the orde
 
 ### Priority score
 
-A number from 0 to 100: 60% from how close the due date is (within 30 days) and 40% from quantity (up to 5,000 units). Completed orders score 0. It is a transparent rule, not machine learning. It lives in one pure function, [`priorityScore.js`](backend/src/orders/priorityScore.js), which a trained model could replace. The score changes daily, so it is calculated on read and not stored. For that reason the list is not yet sortable by priority.
+A number from 0 to 100: 70% from how close the due date is (within 30 days) and 30% from quantity (up to 5,000 units). The due date counts for more because late orders hurt a factory more. Completed orders score 0. It is a transparent rule, not machine learning. It lives in one pure function, [`priorityScore.js`](backend/src/orders/priorityScore.js), which a trained model could replace. The score changes daily, so it is calculated on read and not stored. For that reason the list is not yet sortable by priority.
 
 ## Technical choices
 
@@ -240,7 +240,16 @@ The last one quoted Claude Code's own instructions for completing this log. Clau
 Claude Code replaced the black and white styling with a blue palette, a colour for each status, and priority bars coloured by level.
 
 > maybe you can make it more interesting and add some logo or what? because it looks basic
- Code added a logo, a factory illustration on the sign-in page, and summary cards backed by a new `GET /api/orders/summary` endpoint.
+
+Claude Code added a logo, a factory illustration on the sign-in page, and summary cards backed by a new `GET /api/orders/summary` endpoint.
+
+### Priority prompt
+
+> i choose 0.7 and 0.3 because late orders hurt more
+
+Claude Code had suggested reviewing the original 60/40 split, with 70/30 as an example. The author chose 70/30 and gave the reason, and Claude Code made the edit.
+
+Prompts that only asked to commit or push, and conversation that did not change the project, are not listed.
 
 ### Response
 
@@ -248,7 +257,7 @@ The output was the contents of this repository, not a single text reply, so it i
 
 - the layered backend, and the Pending → In Progress → Completed workflow with 409 responses
 - Zod, Vitest and Node's built-in SQLite
-- the priority formula and its weights
+- the priority formula and its original 60/40 weights
 - serving the API and dashboard from one process
 
 Problems it found by testing its own work, then fixed:
@@ -268,4 +277,5 @@ Problems it found by testing its own work, then fixed:
 - **Review:** before the first commit, the author asked whether the code was readable, manageable and scalable (prompt 3). That review led to the last three fixes above, two new tests, and the linting setup.
 - **Running it:** the author ran the app locally with `npm run dev` and opened the dashboard.
 - **Design:** the author rejected the original black and white look as too dull and asked for a more professional one, then for a logo and more visual interest.
+- **Priority formula:** the author set the weights to 70% due date and 30% quantity, because late orders hurt more.
 - **Changes:** the code is as Claude Code wrote it, including its own fixes. The author has not edited it by hand.
