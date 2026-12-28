@@ -197,29 +197,63 @@ The server will not start in production without its own `JWT_SECRET` and `AUTH_P
 
 ## AI Usage Log
 
-**Tool:** Claude Code (Claude Opus 5.6), Anthropic's coding agent, which can write files and run commands.
+### Author's decisions
 
-**Extent of use:** Claude Code wrote the first version of all the code, tests and documentation in this repository, including this README, from the assessment brief.
+- **Priority formula:** set the weights to 70% due date and 30% quantity, because late orders hurt a factory more. A small order due tomorrow now outranks a very large one due in two weeks. With the original 60/40 weights it did not.
+- **Quality review:** asked whether the code was readable, manageable and scalable before the first commit. The review led to three fixes, two new tests, and the ESLint and Prettier setup.
+- **Design:** rejected the original black and white look as too dull and asked for a more professional one, then for a logo and more visual interest. This led to the current design and the summary cards.
+- **Running it:** ran the app locally with `npm run dev` and opened the dashboard.
+- **Project setup:** chose where the project lives and created the GitHub repository.
 
-### Prompt 1
+### How AI was used
+
+Claude Code (Claude Opus 5.6), Anthropic's coding agent, wrote the code, tests and documentation, including this README, under the author's direction. The author has not edited the code by hand.
+
+Claude Code made these design decisions, which the brief did not specify:
+
+- the layered backend, and the Pending → In Progress → Completed workflow with 409 responses
+- Zod, Vitest and Node's built-in SQLite
+- the priority formula and its original 60/40 weights
+- serving the API and dashboard from one process
+
+It also tested and reviewed its own work, and fixed the problems it found:
+
+- An invalid due date returned two error messages. A failing test exposed it.
+- Sorting only by due date put old completed orders at the top of the list. Active orders now come first.
+- A naming clash in the order form would have stopped focus moving to the first error in production builds. A Vue warning in the server log exposed it.
+- The first database library, `better-sqlite3`, failed to install on a machine without C++ build tools. Testing a clean install exposed it, and Node's built-in SQLite replaced it.
+- The quantity was misaligned in the mobile layout.
+
+The last three came from the quality review the author asked for:
+
+- Completing an order by keyboard lost the user's place on the page.
+- A slow response arriving after sign-out could put order data back in memory.
+- The current date was recalculated for every order in the list.
+
+### Prompts and responses
+
+Prompts are quoted exactly, except that a friend's name is removed from one. The responses were mostly changes to this repository, so they are summarised. Prompts that only asked to commit or push, and conversation that did not change the project, are not listed.
+
+<details>
+<summary><strong>Show all listed prompts</strong></summary>
+
+#### Building the project
 
 > i need your help with this.
 
-followed by the full text of the assessment brief, pasted unchanged.
-
-### Prompt 2
+This was followed by the full text of the assessment brief, pasted unchanged.
 
 > wait, don't use this folder, create a new folder in the local disk E
 
-### Prompt 3
+**Response:** the first version of the application, tests and README, in a new folder.
+
+#### Quality review
 
 > yes i want you to set up the git for me? but have you check whether all the code is like human written code? and is it readable? manageable? scalable? and so on?
 
-Claude Code reviewed its own code, fixed the last three problems listed below, added ESLint and Prettier, and made the first commit.
+**Response:** Claude Code reviewed its own code, fixed the three problems listed above, added ESLint and Prettier, and made the first commit.
 
-### Later prompts
-
-These covered GitHub setup and this log, and did not change the code. A friend's name is removed from the first.
+#### GitHub and this log
 
 > the git setup should be in my profile instead? irfnfrdaus because i'm [name]'s friends maybe i'll setup the github later at the end of the process
 
@@ -227,55 +261,30 @@ These covered GitHub setup and this log, and did not change the code. A friend's
 
 > done creating the repo
 
+**Response:** Claude Code confirmed that commits used the author's account, then pushed the project.
+
 > i don't understand this part can you just do it by yourself
 
-The last one quoted Claude Code's own instructions for completing this log. Claude Code then wrote the section "How the output was reviewed and changed" from the session's history.
+**Response:** this prompt quoted Claude Code's instructions for completing this log. Claude Code wrote the account of the author's part from the session's history.
 
-> Commit the working tree changes with a sensible message.
+> Reorganise the log
 
-### Design prompt
+**Response:** Claude Code had suggested putting the author's decisions first and the prompts last, and made that change.
+
+#### Design
 
 > or maybe we can change a bit with the css of the dashboard, because it seems to dull with only black and white, why don't make it more professional looks and prettier
 
-Claude Code replaced the black and white styling with a blue palette, a colour for each status, and priority bars coloured by level.
+**Response:** a blue palette, a colour for each status, and priority bars coloured by level.
 
 > maybe you can make it more interesting and add some logo or what? because it looks basic
 
-Claude Code added a logo, a factory illustration on the sign-in page, and summary cards backed by a new `GET /api/orders/summary` endpoint.
+**Response:** a logo, a factory illustration on the sign-in page, and summary cards backed by a new `GET /api/orders/summary` endpoint.
 
-### Priority prompt
+#### Priority formula
 
 > i choose 0.7 and 0.3 because late orders hurt more
 
-Claude Code had suggested reviewing the original 60/40 split, with 70/30 as an example. The author chose 70/30 and gave the reason, and Claude Code made the edit.
+**Response:** Claude Code had suggested reviewing the original 60/40 split, with 70/30 as an example. The author chose 70/30 and gave the reason, and Claude Code made the edit.
 
-Prompts that only asked to commit or push, and conversation that did not change the project, are not listed.
-
-### Response
-
-The output was the contents of this repository, not a single text reply, so it is summarised here. Design decisions Claude Code made that the brief did not specify:
-
-- the layered backend, and the Pending → In Progress → Completed workflow with 409 responses
-- Zod, Vitest and Node's built-in SQLite
-- the priority formula and its original 60/40 weights
-- serving the API and dashboard from one process
-
-Problems it found by testing its own work, then fixed:
-
-- An invalid due date returned two error messages. A failing test exposed it.
-- Sorting only by due date put old completed orders at the top of the list. Active orders now come first.
-- A naming clash in the order form would have stopped focus moving to the first error in production builds. A Vue warning in the server log exposed it.
-- The first database library, `better-sqlite3`, failed to install on a machine without C++ build tools. Testing a clean install exposed it, and Node's built-in SQLite replaced it.
-- The quantity was misaligned in the mobile layout.
-- Completing an order by keyboard lost the user's place on the page.
-- A slow response arriving after sign-out could put order data back in memory.
-- The current date was recalculated for every order in the list.
-
-### How the output was reviewed and changed
-
-- **Direction:** the author supplied the brief, chose where the project lives, and handled the GitHub repository.
-- **Review:** before the first commit, the author asked whether the code was readable, manageable and scalable (prompt 3). That review led to the last three fixes above, two new tests, and the linting setup.
-- **Running it:** the author ran the app locally with `npm run dev` and opened the dashboard.
-- **Design:** the author rejected the original black and white look as too dull and asked for a more professional one, then for a logo and more visual interest.
-- **Priority formula:** the author set the weights to 70% due date and 30% quantity, because late orders hurt more.
-- **Changes:** the code is as Claude Code wrote it, including its own fixes. The author has not edited it by hand.
+</details>
