@@ -235,56 +235,41 @@ The last three came from the quality review the author asked for:
 Prompts are quoted exactly, except that a friend's name is removed from one. The responses were mostly changes to this repository, so they are summarised. Prompts that only asked to commit or push, and conversation that did not change the project, are not listed.
 
 <details>
-<summary><strong>Show all listed prompts</strong></summary>
+<summary><strong>Show the prompts, by stage</strong></summary>
 
-#### Building the project
+#### 1. First version
 
-> i need your help with this.
+| Goal | Exact prompt | Response |
+| --- | --- | --- |
+| Build the project from the brief | "i need your help with this." followed by the full assessment brief, pasted unchanged | The first version of the application, tests and README |
+| Keep it apart from other work | "wait, don't use this folder, create a new folder in the local disk E" | Moved the project to its own folder |
 
-This was followed by the full text of the assessment brief, pasted unchanged.
+#### 2. Quality review
 
-> wait, don't use this folder, create a new folder in the local disk E
+| Goal | Exact prompt | Response |
+| --- | --- | --- |
+| Check the code before the first commit | "yes i want you to set up the git for me? but have you check whether all the code is like human written code? and is it readable? manageable? scalable? and so on?" | Reviewed its own code, fixed the three problems listed above, added ESLint and Prettier, and made the first commit |
 
-**Response:** the first version of the application, tests and README, in a new folder.
+#### 3. Design
 
-#### Quality review
+| Goal | Exact prompt | Response |
+| --- | --- | --- |
+| Replace a look that felt dull | "or maybe we can change a bit with the css of the dashboard, because it seems to dull with only black and white, why don't make it more professional looks and prettier" | A blue palette, a colour for each status, and priority bars coloured by level |
+| Give it more character | "maybe you can make it more interesting and add some logo or what? because it looks basic" | A logo, a factory illustration on the sign-in page, and summary cards backed by a new `GET /api/orders/summary` endpoint |
 
-> yes i want you to set up the git for me? but have you check whether all the code is like human written code? and is it readable? manageable? scalable? and so on?
+#### 4. Business rule
 
-**Response:** Claude Code reviewed its own code, fixed the three problems listed above, added ESLint and Prettier, and made the first commit.
+| Goal | Exact prompt | Response |
+| --- | --- | --- |
+| Make due dates matter more | "i choose 0.7 and 0.3 because late orders hurt more" | Claude Code had suggested reviewing the 60/40 split, with 70/30 as an example. The author chose 70/30 and gave the reason, and Claude Code made the edit |
 
-#### GitHub and this log
+#### 5. GitHub and this log
 
-> the git setup should be in my profile instead? irfnfrdaus because i'm [name]'s friends maybe i'll setup the github later at the end of the process
-
-> https://github.com/irfnfrdaus?tab=repositories this is my link for repos
-
-> done creating the repo
-
-**Response:** Claude Code confirmed that commits used the author's account, then pushed the project.
-
-> i don't understand this part can you just do it by yourself
-
-**Response:** this prompt quoted Claude Code's instructions for completing this log. Claude Code wrote the account of the author's part from the session's history.
-
-> Reorganise the log
-
-**Response:** Claude Code had suggested putting the author's decisions first and the prompts last, and made that change.
-
-#### Design
-
-> or maybe we can change a bit with the css of the dashboard, because it seems to dull with only black and white, why don't make it more professional looks and prettier
-
-**Response:** a blue palette, a colour for each status, and priority bars coloured by level.
-
-> maybe you can make it more interesting and add some logo or what? because it looks basic
-
-**Response:** a logo, a factory illustration on the sign-in page, and summary cards backed by a new `GET /api/orders/summary` endpoint.
-
-#### Priority formula
-
-> i choose 0.7 and 0.3 because late orders hurt more
-
-**Response:** Claude Code had suggested reviewing the original 60/40 split, with 70/30 as an example. The author chose 70/30 and gave the reason, and Claude Code made the edit.
+| Goal | Exact prompt | Response |
+| --- | --- | --- |
+| Commit under the right account | "the git setup should be in my profile instead? irfnfrdaus because i'm [name]'s friends maybe i'll setup the github later at the end of the process" | Confirmed that commits used the author's account |
+| Publish the project | "https://github.com/irfnfrdaus?tab=repositories this is my link for repos", then "done creating the repo" | Pushed the project to the new repository |
+| Complete this log | "i don't understand this part can you just do it by yourself" | Wrote the account of the author's part from the session's history |
+| Make this log clearer | "Reorganise the log", then "make it look better with the AI prompter" | Put the author's decisions first, as Claude Code had suggested, and set the prompts out in these tables |
 
 </details>
